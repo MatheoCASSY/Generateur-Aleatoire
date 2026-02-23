@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Allocation - Candidatures Campings</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Allocation — candidatures campings (Linéaires 2026)</h1>
+
+    <section class="controls">
+      <div class="control-row">
+        <label>Charger un fichier CSV&nbsp;: <input id="fileInput" type="file" accept=".csv,text/csv" /></label>
+        <button id="loadSample">Charger l'exemple fourni</button>
+      </div>
+    </section>
+
+    <section class="summary" id="summary" hidden>
+      <h2>Résumé</h2>
+      <p id="stats"></p>
+    </section>
+
+    <section class="allocation" id="allocation" hidden>
+      <h2>Allocation</h2>
+      <div class="alloc-controls">
+        <p>Mode : tirage aléatoire uniquement (une attribution par salarié maximum).</p>
+        <button id="runAlloc">Lancer le tirage aléatoire</button>
+        <button id="exportCsv">Exporter les assignations (CSV)</button>
+      </div>
+
+      <div id="results">
+        <h3>Assignations</h3>
+        <p id="assignCount" class="muted"></p>
+        <table id="assignTable">
+          <thead><tr><th>Camping</th><th>Semaine</th><th>Nom</th><th>Prénom</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="raw" hidden>
+      <h2>Candidatures (aperçu)</h2>
+      <table id="candTable">
+        <thead><tr><th>#</th><th>Camping</th><th>Nom</th><th>Prénom</th><th>Semaine</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <footer>
+      <small>Outil simple — respecte la règle : un salarié ne peut obtenir qu'une seule semaine.</small>
+      <p>Développé par <a href="https://github.com/MatheoCASSY">MatheoCASSY</a></p>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
